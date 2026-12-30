@@ -18,10 +18,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mysamyr/core": "0.1.0-beta.2",
-    "@mysamyr/db-prisma": "0.1.0-beta.2",
-    "@mysamyr/email-nodemailer": "0.1.0-beta.2",
-    "@mysamyr/express": "0.1.0-beta.2",
+    "@mysamyr/core": "0.1.0-beta.3",
+    "@mysamyr/db-prisma": "0.1.0-beta.3",
+    "@mysamyr/email-nodemailer": "0.1.0-beta.3",
+    "@mysamyr/express": "0.1.0-beta.3",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "cors": "^2.8.6",

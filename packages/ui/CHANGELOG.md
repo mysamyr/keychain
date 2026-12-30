@@ -1,5 +1,12 @@
 # @mysamyr/ui
 
+## 0.1.0-beta.3
+
+### Patch Changes
+
+- bf74d1b: Fix `UserProfile` blocking page scroll when embedded in a page. It now fits its content or its parent's height instead of being 480px tall on small screens.
+- @mysamyr/react@0.1.0-beta.3
+
 ## 0.1.0-beta.2
 
 ### Minor Changes

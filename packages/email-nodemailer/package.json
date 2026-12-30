@@ -1,6 +1,6 @@
 {
   "name": "@mysamyr/email-nodemailer",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Nodemailer email adapter for Keychain",
   "author": "Mysamyr",
   "license": "MIT",
@@ -50,7 +50,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@mysamyr/core": "0.1.0-beta.2",
+    "@mysamyr/core": "0.1.0-beta.3",
     "nodemailer": "^11.4.1"
   },
   "devDependencies": {
