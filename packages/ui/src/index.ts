@@ -7,7 +7,14 @@ export { ForgotPassword } from './components/ForgotPassword/index.js';
 export { ResetPassword } from './components/ResetPassword/index.js';
 export { ConfirmEmailChange } from './components/ConfirmEmailChange/index.js';
 export { AuthNotifications } from './components/AuthNotifications/index.js';
+export { Alert, Button, Input } from './components/shared/index.js';
 export { useTranslation } from './i18n/useTranslation.js';
+
+export type {
+  AlertProps,
+  ButtonProps,
+  InputProps,
+} from './components/shared/index.js';
 
 export type {
   Appearance,

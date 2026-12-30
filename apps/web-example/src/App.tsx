@@ -14,9 +14,12 @@ import {
   type Locale,
 } from '@mysamyr/react';
 import {
+  Alert,
   AuthNotifications,
+  Button,
   ConfirmEmailChange,
   ForgotPassword,
+  Input,
   ResetPassword,
   SignIn,
   SignUp,
@@ -44,6 +47,80 @@ const themeLabels = {
   en: { theme: 'Theme', light: 'Light', dark: 'Dark' },
   uk: { theme: 'Тема', light: 'Світла', dark: 'Темна' },
 } satisfies Record<Locale, Record<'theme' | Theme, string>>;
+
+const displayNameKey = 'keychain-example-display-name';
+
+const displayNameLabels = {
+  en: {
+    label: 'Display name',
+    save: 'Save name',
+    saved: 'Display name saved.',
+    failed: 'Unable to save the display name.',
+  },
+  uk: {
+    label: "Відображуване ім'я",
+    save: "Зберегти ім'я",
+    saved: "Відображуване ім'я збережено.",
+    failed: "Не вдалося зберегти відображуване ім'я.",
+  },
+} satisfies Record<
+  Locale,
+  Record<'label' | 'save' | 'saved' | 'failed', string>
+>;
+
+function readDisplayName() {
+  try {
+    return localStorage.getItem(displayNameKey) ?? '';
+  } catch (error) {
+    console.warn(`Unable to read ${displayNameKey} from localStorage.`, error);
+    return '';
+  }
+}
+
+/** Example of a host-owned profile field; a real app would save it to its API. */
+function DisplayNameField() {
+  const { locale } = useTranslation();
+  const labels = displayNameLabels[locale];
+  const [name, setName] = useState(readDisplayName);
+  const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
+
+  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = name.trim();
+    try {
+      localStorage.setItem(displayNameKey, trimmed);
+      setName(trimmed);
+      setStatus('saved');
+    } catch (error) {
+      console.warn(`Unable to save ${displayNameKey} to localStorage.`, error);
+      setStatus('failed');
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem' }}>
+      {status !== 'idle' && (
+        <Alert
+          variant={status === 'saved' ? 'success' : 'error'}
+          message={labels[status]}
+        />
+      )}
+      <Input
+        label={labels.label}
+        autoComplete="nickname"
+        value={name}
+        onChange={event => {
+          setName(event.target.value);
+          setStatus('idle');
+        }}
+        required
+      />
+      <Button type="submit" size="sm" style={{ justifySelf: 'end' }}>
+        {labels.save}
+      </Button>
+    </form>
+  );
+}
 
 function useStoredPreference<T extends string>(
   key: string,
@@ -152,7 +229,11 @@ function Home() {
     <div>
       <h1>{t.exampleTitle}</h1>
       {user ? <p>{t.welcome(user.email)}</p> : <p>{t.signInPrompt}</p>}
-      {user && <UserButton />}
+      {user && (
+        <UserButton>
+          <DisplayNameField />
+        </UserButton>
+      )}
     </div>
   );
 }
@@ -242,7 +323,9 @@ function ProfilePage() {
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center' }}>
-      <UserProfile />
+      <UserProfile>
+        <DisplayNameField />
+      </UserProfile>
     </div>
   );
 }

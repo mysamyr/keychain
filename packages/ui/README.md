@@ -47,6 +47,52 @@ the pages configured in `@mysamyr/express`, because email links point to them;
 they read `?token=` from the URL. Components use the provider's `locale` (`en` or
 `uk`, falling back to English).
 
+## Custom profile fields
+
+Pass your own fields as children of `UserProfile`. They appear in the Profile tab,
+before the email form:
+
+```tsx
+import { type SyntheticEvent, useState } from 'react';
+
+import { Button, Input, UserProfile } from '@mysamyr/ui';
+
+function UsernameField() {
+  const [username, setUsername] = useState('');
+
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // Save the username with your own API.
+  };
+
+  return (
+    <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem' }}>
+      <Input
+        label="Username"
+        value={username}
+        onChange={event => setUsername(event.target.value)}
+      />
+      <Button type="submit" size="sm" style={{ justifySelf: 'end' }}>
+        Save
+      </Button>
+    </form>
+  );
+}
+
+export function ProfilePage() {
+  return (
+    <UserProfile>
+      <UsernameField />
+    </UserProfile>
+  );
+}
+```
+
+Each field owns its state, validation, saving, and translations. `UserButton` also
+accepts children and shows them in its account dialog, not in the button. `Input`,
+`Button`, and `Alert` are exported so that fields match the built-in ones; use them
+inside Keychain components, where the scoped style reset applies.
+
 ## Theming
 
 Pass `appearance={{ variables, elements }}` to a component, or set CSS variables
