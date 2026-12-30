@@ -57,6 +57,7 @@ export function UserButton({
   className,
   afterSignOutUrl,
   showName = false,
+  children,
 }: UserButtonProps) {
   const { t, languageTag } = useTranslation();
   const { user, isLoaded } = useUser();
@@ -175,7 +176,9 @@ export function UserButton({
               <UserProfile
                 appearance={appearance}
                 className="kc:sm:h-[480px] kc:sm:max-h-[calc(100dvh-2rem)]"
-              />
+              >
+                {children}
+              </UserProfile>
             </div>
           </Dialog.Content>
         </Dialog.Portal>

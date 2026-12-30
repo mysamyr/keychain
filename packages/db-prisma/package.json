@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@prisma/client": "^7.10.1",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.12",
     "prisma": "^7.10.1"
   }
 }

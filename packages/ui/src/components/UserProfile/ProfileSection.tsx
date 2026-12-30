@@ -1,6 +1,11 @@
 'use client';
 
-import { type SyntheticEvent, useCallback, useState } from 'react';
+import {
+  type ReactNode,
+  type SyntheticEvent,
+  useCallback,
+  useState,
+} from 'react';
 
 import { AuthApiError, useUser } from '@mysamyr/react';
 
@@ -11,7 +16,13 @@ import { validateEmail } from '../../utils/validation.js';
 import { Alert, Badge, Button, Input } from '../shared';
 import { Modal } from '../shared/Modal.js';
 
-export function ProfileSection({ className }: { className?: string }) {
+export function ProfileSection({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: ReactNode;
+}) {
   const { t, languageTag, errorMessage, fieldError } = useTranslation();
   const { user, updateUser, resendVerification, cancelEmailChange } = useUser();
   const [isResending, setIsResending] = useState(false);
@@ -195,6 +206,8 @@ export function ProfileSection({ className }: { className?: string }) {
           </Button>
         </div>
       )}
+
+      {children}
 
       <form onSubmit={handleSubmit} className="kc:space-y-4">
         {user && !user.hasPassword && (

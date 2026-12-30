@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { RoutingStrategy } from '../utils/routing.js';
 
 export type { RoutingStrategy } from '../utils/routing.js';
@@ -53,10 +55,14 @@ export interface UserButtonProps extends AppearanceProps {
   className?: string;
   afterSignOutUrl?: string;
   showName?: boolean;
+  /** Custom profile fields, shown in the account dialog's Profile tab before the email form. */
+  children?: ReactNode;
 }
 
 export interface UserProfileProps extends AppearanceProps {
   className?: string;
+  /** Custom profile fields, shown in the Profile tab before the email form. */
+  children?: ReactNode;
 }
 
 export interface AuthNotificationsProps extends AppearanceProps {

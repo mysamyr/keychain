@@ -12,7 +12,11 @@ import { ProfileSection } from './ProfileSection.js';
 import { SecuritySection } from './SecuritySection.js';
 import { SessionsSection } from './SessionsSection.js';
 
-export function UserProfile({ appearance, className }: UserProfileProps) {
+export function UserProfile({
+  appearance,
+  className,
+  children,
+}: UserProfileProps) {
   const { t, languageTag } = useTranslation();
   const style = getAppearanceStyles(appearance);
 
@@ -59,7 +63,7 @@ export function UserProfile({ appearance, className }: UserProfileProps) {
 
         <div className="kc:min-h-0 kc:min-w-0 kc:flex-1 kc:overflow-y-auto kc:overscroll-contain kc:p-4 kc:sm:p-6">
           <Tabs.Content value="profile">
-            <ProfileSection />
+            <ProfileSection>{children}</ProfileSection>
           </Tabs.Content>
           <Tabs.Content value="security">
             <SecuritySection />
