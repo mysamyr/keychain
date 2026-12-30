@@ -1,6 +1,6 @@
 {
   "name": "@mysamyr/react",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "React provider and hooks for Keychain",
   "author": "Mysamyr",
   "license": "MIT",
@@ -51,8 +51,8 @@
     "react-dom": "^19.3.1"
   },
   "dependencies": {
-    "@mysamyr/client": "0.1.0-beta.1",
-    "@mysamyr/core": "0.1.0-beta.1",
+    "@mysamyr/client": "0.1.0-beta.2",
+    "@mysamyr/core": "0.1.0-beta.2",
     "swr": "^2.5.1"
   },
   "devDependencies": {
