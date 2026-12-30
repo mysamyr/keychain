@@ -175,7 +175,7 @@ export function UserButton({
             <div className="kc:flex kc:min-h-0 kc:overflow-hidden">
               <UserProfile
                 appearance={appearance}
-                className="kc:sm:h-[480px] kc:sm:max-h-[calc(100dvh-2rem)]"
+                className="kc:h-[480px] kc:max-h-[calc(100dvh-2rem)]"
               >
                 {children}
               </UserProfile>
