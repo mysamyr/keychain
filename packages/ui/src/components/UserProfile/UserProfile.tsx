@@ -25,7 +25,7 @@ export function UserProfile({
       data-kc=""
       lang={languageTag}
       className={cn(
-        'kc:flex kc:h-[480px] kc:max-h-[calc(100dvh-2rem)] kc:min-h-0 kc:min-w-0 kc:w-full kc:flex-col kc:rounded-card kc:bg-white kc:text-gray-900 kc:font-body kc:[overflow-wrap:anywhere] kc:sm:h-full kc:sm:max-h-none',
+        'kc:flex kc:h-full kc:min-h-0 kc:min-w-0 kc:w-full kc:flex-col kc:rounded-card kc:bg-white kc:text-gray-900 kc:font-body kc:[overflow-wrap:anywhere]',
         className
       )}
       style={style}
@@ -61,7 +61,7 @@ export function UserProfile({
           </Tabs.Trigger>
         </Tabs.List>
 
-        <div className="kc:min-h-0 kc:min-w-0 kc:flex-1 kc:overflow-y-auto kc:overscroll-contain kc:p-4 kc:sm:p-6">
+        <div className="kc:min-h-0 kc:min-w-0 kc:flex-1 kc:overflow-y-auto kc:p-4 kc:sm:p-6">
           <Tabs.Content value="profile">
             <ProfileSection>{children}</ProfileSection>
           </Tabs.Content>
