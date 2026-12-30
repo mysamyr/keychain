@@ -1,6 +1,6 @@
 {
   "name": "@mysamyr/db-prisma",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Prisma database adapter for Keychain",
   "author": "Mysamyr",
   "license": "MIT",
@@ -55,7 +55,7 @@
     "@prisma/client": "^7.10.1"
   },
   "dependencies": {
-    "@mysamyr/core": "0.1.0-beta.1"
+    "@mysamyr/core": "0.1.0-beta.2"
   },
   "devDependencies": {
     "@prisma/client": "^7.10.1",

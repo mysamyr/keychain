@@ -1,6 +1,6 @@
 {
   "name": "@mysamyr/client",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Typed fetch client for the Keychain authentication API",
   "author": "Mysamyr",
   "license": "MIT",
@@ -47,6 +47,6 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@mysamyr/core": "0.1.0-beta.1"
+    "@mysamyr/core": "0.1.0-beta.2"
   }
 }
