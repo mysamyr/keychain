@@ -34,7 +34,7 @@ jobs:
       - run: npm run typecheck
       - run: node scripts/check-packages.mjs
 
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2.2.0
         with:
           version: npm run version-packages
           publish: npm run release
