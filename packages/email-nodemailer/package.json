@@ -27,7 +27,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mysamyr/keychain.git",
+    "url": "git+https://github.com/mysamyr/keychain.git",
     "directory": "packages/email-nodemailer"
   },
   "homepage": "https://github.com/Mysamyr/keychain/tree/main/packages/email-nodemailer#readme",
